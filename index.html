@@ -1521,6 +1521,12 @@ function doLogin() {
 
 function onLogged(user) {
   currentUserId = user.id;
+  // A base fixa de comissões é só da conta victor; contas novas começam vazias
+  if (user.email !== 'victor@comissoes.local') {
+    MONTHS.forEach(function(m) {
+      if (DATA[m]) { DATA[m].clients = []; DATA[m].extras = []; DATA[m].total = 0; }
+    });
+  }
   // Evita que dados em cache de outro usuário neste navegador sejam enviados para esta conta
   try {
     if (localStorage.getItem('comm_uid') !== user.id) {
