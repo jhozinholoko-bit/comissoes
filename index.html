@@ -413,7 +413,8 @@
 
 <div class="header">
   <div>
-    <h1>Comissões <span id="headerYear">2026</span> — Victor</h1>
+    <div id="userGreeting" style="font-size:12px;color:var(--text-muted);margin-bottom:2px"></div>
+    <h1>Tabela de comissões <span id="headerYear">2026</span></h1>
     <div style="font-size:12px;color:var(--text-muted);margin-top:3px" id="headerSub"></div>
     <div id="yearNav" style="display:flex;gap:6px;margin-top:8px"></div>
   </div>
@@ -581,6 +582,7 @@ function loadState(cb) {
     }
 
     var rows = res.data || [];
+    console.log('[loadState] usuario:', currentUserId, '| linhas recebidas:', rows.length, rows.map(function(r){ return r.id; }));
 
     // If Supabase is empty but localStorage has data, migrate up
     if (rows.length === 0 && _hasLocalStorageData()) {
@@ -1521,6 +1523,12 @@ function doLogin() {
 
 function onLogged(user) {
   currentUserId = user.id;
+  console.log('[login] entrou como:', user.email, '| id:', user.id);
+  // Saudação com o nome do usuário logado (parte antes do @ do e-mail interno)
+  var nomeUsuario = user.email.split('@')[0];
+  nomeUsuario = nomeUsuario.charAt(0).toUpperCase() + nomeUsuario.slice(1);
+  var greet = document.getElementById('userGreeting');
+  if (greet) greet.textContent = 'Olá, ' + nomeUsuario;
   // A base fixa de comissões é só da conta victor; contas novas começam vazias
   if (user.email !== 'victor@comissoes.local') {
     MONTHS.forEach(function(m) {
