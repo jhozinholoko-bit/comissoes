@@ -405,7 +405,7 @@
   <form onsubmit="doLogin();return false" style="background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;padding:28px;width:300px;display:flex;flex-direction:column;gap:12px">
     <h1 style="font-size:18px;margin:0">Comissões — Entrar</h1>
     <input id="loginUser" type="text" placeholder="Nome de usuário" autocomplete="username" autocapitalize="none" style="padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px">
-    <input id="loginPin" type="password" inputmode="numeric" maxlength="6" placeholder="PIN (4 a 6 números)" autocomplete="current-password" style="padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;letter-spacing:4px">
+    <input id="loginPin" type="password" inputmode="numeric" maxlength="6" placeholder="PIN (6 números)" autocomplete="current-password" style="padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;letter-spacing:4px">
     <button id="loginBtn" type="submit" class="btn" style="padding:10px">Entrar</button>
     <div id="loginErr" style="font-size:12px;color:var(--red);min-height:16px"></div>
   </form>
@@ -1492,7 +1492,7 @@ function doLogin() {
   var btn = document.getElementById('loginBtn');
   err.textContent = '';
   if (!/^[a-zA-Z0-9._-]{2,30}$/.test(u)) { err.textContent = 'Usuário: 2 a 30 letras, números, ponto, traço ou _.'; return; }
-  if (!/^\d{4,6}$/.test(p)) { err.textContent = 'PIN deve ter de 4 a 6 números.'; return; }
+  if (!/^\d{6}$/.test(p)) { err.textContent = 'PIN deve ter 6 números.'; return; }
   var email = usernameToEmail(u);
   btn.disabled = true;
   sb.auth.signInWithPassword({email: email, password: p}).then(function(r) {
